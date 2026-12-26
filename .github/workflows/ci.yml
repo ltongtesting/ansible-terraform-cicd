@@ -16,6 +16,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Add Ansible to PATH
+        run: echo "/home/devops/.local/bin" >> "$GITHUB_PATH"
+
       - name: Check Terraform formatting
         run: terraform fmt -check -recursive
         working-directory: terraform
