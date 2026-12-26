@@ -1,0 +1,41 @@
+
+name: Terraform and Ansible CI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate Infrastructure Code
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive
+        working-directory: terraform
+
+      - name: Initialize Terraform
+        run: terraform init -backend=false
+        working-directory: terraform
+
+      - name: Validate Terraform
+        run: terraform validate
+        working-directory: terraform
+
+      - name: Install Ansible collections
+        run: ansible-galaxy collection install -r requirements.yml
+        working-directory: ansible
+
+      - name: Check Docker installation playbook
+        run: ansible-playbook playbooks/install-docker.yml --syntax-check
+        working-directory: ansible
+
+      - name: Check Nginx deployment playbook
+        run: ansible-playbook playbooks/deploy-nginx.yml --syntax-check
+        working-directory: ansible
