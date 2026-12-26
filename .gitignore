@@ -1,0 +1,30 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+
+# Ansible
+*.retry
+.vault_pass
+
+# SSH private keys
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Operating system
+.DS_Store
+
+# Ansible generated files
+.ansible/
