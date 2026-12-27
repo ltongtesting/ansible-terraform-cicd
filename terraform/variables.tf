@@ -4,12 +4,6 @@ variable "aws_region" {
   default     = "us-east-1"
 }
 
-variable "aws_profile" {
-  description = "AWS CLI profile"
-  type        = string
-  default     = "terraform-user"
-}
-
 variable "project_name" {
   description = "Project resource naming prefix"
   type        = string
@@ -21,8 +15,6 @@ variable "instance_type" {
   type        = string
   default     = "t3.micro"
 }
-
-
 
 variable "ssh_allowed_cidr" {
   description = "Public IP allowed to SSH into EC2"
