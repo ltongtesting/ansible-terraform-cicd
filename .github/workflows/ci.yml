@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate Infrastructure Code
+    name: Validate Infrastructure Codes
     runs-on: self-hosted
 
     steps:
