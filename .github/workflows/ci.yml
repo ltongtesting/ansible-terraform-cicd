@@ -54,7 +54,6 @@ jobs:
     name: Deploy AWS Infrastructure and Application
     runs-on: self-hosted
     needs: validate
-    if: github.event_name == 'workflow_dispatch'
 
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
